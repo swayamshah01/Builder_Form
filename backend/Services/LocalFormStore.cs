@@ -269,6 +269,70 @@ public sealed class LocalFormStore
         }
     }
 
+    public async Task<UserAccount?> GetUserByEmailAsync(string email, CancellationToken ct = default)
+    {
+        var normalized = email.Trim().ToLowerInvariant();
+        await _lock.WaitAsync(ct);
+        try
+        {
+            await EnsureLoadedAsync(ct);
+            return _snapshot.Users.FirstOrDefault(u => u.Email.Equals(normalized, StringComparison.OrdinalIgnoreCase));
+        }
+        finally
+        {
+            _lock.Release();
+        }
+    }
+
+    public async Task<UserAccount?> GetUserByIdAsync(string id, CancellationToken ct = default)
+    {
+        await _lock.WaitAsync(ct);
+        try
+        {
+            await EnsureLoadedAsync(ct);
+            return _snapshot.Users.FirstOrDefault(u => u.Id == id);
+        }
+        finally
+        {
+            _lock.Release();
+        }
+    }
+
+    public async Task<(UserAccount? User, string? Error)> CreateUserAsync(
+        string name,
+        string email,
+        string passwordHash,
+        CancellationToken ct = default)
+    {
+        var normalizedEmail = email.Trim().ToLowerInvariant();
+        await _lock.WaitAsync(ct);
+        try
+        {
+            await EnsureLoadedAsync(ct);
+            if (_snapshot.Users.Any(u => u.Email.Equals(normalizedEmail, StringComparison.OrdinalIgnoreCase)))
+            {
+                return (null, "An account with this email already exists.");
+            }
+
+            var account = new UserAccount
+            {
+                Id = Guid.NewGuid().ToString("N")[..12],
+                Name = name.Trim(),
+                Email = normalizedEmail,
+                PasswordHash = passwordHash,
+                CreatedAt = DateTimeOffset.UtcNow
+            };
+
+            _snapshot.Users.Add(account);
+            await PersistAsync(ct);
+            return (account, null);
+        }
+        finally
+        {
+            _lock.Release();
+        }
+    }
+
     private static void NormalizeQuestions(FormDocument form)
     {
         for (var i = 0; i < form.Questions.Count; i++)

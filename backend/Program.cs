@@ -1,5 +1,6 @@
 using System.Text.Json;
 using FormBuilder.Api.Services;
+using Microsoft.AspNetCore.Authentication;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,6 +11,15 @@ builder.Services.AddControllers()
     });
 
 builder.Services.AddSingleton<LocalFormStore>();
+builder.Services.AddSingleton<JwtTokenService>();
+
+builder.Services
+    .AddAuthentication(JwtAuthenticationHandler.SchemeName)
+    .AddScheme<AuthenticationSchemeOptions, JwtAuthenticationHandler>(
+        JwtAuthenticationHandler.SchemeName,
+        _ => { });
+
+builder.Services.AddAuthorization();
 
 builder.Services.AddCors(options =>
 {
@@ -24,6 +34,7 @@ builder.Services.AddCors(options =>
 var app = builder.Build();
 
 app.UseCors("FrontendDev");
+app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
 

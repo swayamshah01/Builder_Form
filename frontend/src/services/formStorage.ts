@@ -1,3 +1,4 @@
+import { AuthError, getStoredToken, notifyAuthExpired } from './authStorage';
 import type {
   AnswerValue,
   FormDocument,
@@ -158,15 +159,22 @@ function ensureLocalSeeded(): void {
 async function fetchJson<T>(path: string, init?: RequestInit, timeoutMs = 2000): Promise<T> {
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), timeoutMs);
+  const token = getStoredToken();
   try {
     const res = await fetch(`${API_BASE}${path}`, {
       ...init,
       headers: {
         'Content-Type': 'application/json',
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
         ...(init?.headers ?? {}),
       },
       signal: controller.signal,
     });
+    if (res.status === 401) {
+      const body = await res.json().catch(() => ({}));
+      notifyAuthExpired();
+      throw new AuthError(body.message || 'Authentication required.');
+    }
     if (!res.ok) {
       const body = await res.json().catch(() => ({}));
       throw new Error(body.message || `API error ${res.status}`);
@@ -232,7 +240,8 @@ export async function listForms(): Promise<{ items: FormWithStats[]; mode: Stora
     });
 
     return { items, mode: 'api' };
-  } catch {
+  } catch (err) {
+    if (err instanceof AuthError) throw err;
     const items: FormWithStats[] = localForms
       .slice()
       .sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime())
@@ -258,7 +267,8 @@ export async function getFormById(id: string): Promise<{ form: FormDocument | nu
     updated.push(remote.form);
     writeLocalForms(updated);
     return { form: remote.form, mode: 'api' };
-  } catch {
+  } catch (err) {
+    if (err instanceof AuthError) throw err;
     return { form: localMatch, mode: 'local' };
   }
 }
@@ -289,7 +299,8 @@ export async function createForm(partial?: Partial<FormDocument>): Promise<FormD
     const next = readLocalForms().map((f) => (f.id === newForm.id ? saved : f));
     writeLocalForms(next);
     return saved;
-  } catch {
+  } catch (err) {
+    if (err instanceof AuthError) throw err;
     return newForm;
   }
 }
@@ -313,7 +324,8 @@ export async function saveForm(form: FormDocument): Promise<{ form: FormDocument
     });
     writeLocalForms(readLocalForms().map((f) => (f.id === saved.id ? saved : f)));
     return { form: saved, mode: 'api' };
-  } catch {
+  } catch (err) {
+    if (err instanceof AuthError) throw err;
     return { form: updated, mode: 'local' };
   }
 }
@@ -342,7 +354,8 @@ export async function deleteForm(id: string): Promise<void> {
 
   try {
     await fetchJson<void>(`/forms/${id}`, { method: 'DELETE' });
-  } catch {
+  } catch (err) {
+    if (err instanceof AuthError) throw err;
     // Local deletion already persisted
   }
 }
@@ -363,7 +376,8 @@ export async function getResponses(formId: string): Promise<{ responses: FormRes
     const allOthers = readLocalResponses().filter((r) => r.formId !== formId);
     writeLocalResponses([...merged, ...allOthers]);
     return { responses: merged, mode: 'api' };
-  } catch {
+  } catch (err) {
+    if (err instanceof AuthError) throw err;
     const sorted = local.sort(
       (a, b) => new Date(b.submittedAt).getTime() - new Date(a.submittedAt).getTime(),
     );
@@ -401,7 +415,8 @@ export async function deleteResponse(formId: string, responseId: string): Promis
   writeLocalResponses(readLocalResponses().filter((r) => !(r.formId === formId && r.id === responseId)));
   try {
     await fetchJson<void>(`/forms/${formId}/responses/${responseId}`, { method: 'DELETE' });
-  } catch {
+  } catch (err) {
+    if (err instanceof AuthError) throw err;
     // Local deletion already persisted
   }
 }

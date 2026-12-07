@@ -71,4 +71,5 @@ public sealed class LocalDatabaseSnapshot
     public bool Seeded { get; set; }
     public List<FormDocument> Forms { get; set; } = [];
     public List<FormResponse> Responses { get; set; } = [];
+    public List<UserAccount> Users { get; set; } = [];
 }

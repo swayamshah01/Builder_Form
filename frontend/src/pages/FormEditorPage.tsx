@@ -24,6 +24,7 @@ import {
 import { QuestionEditorCard } from '../components/QuestionEditorCard';
 import { ResponsesPanel } from '../components/ResponsesPanel';
 import { StorageBadge } from '../components/StorageBadge';
+import { UserSessionMenu } from '../components/UserSessionMenu';
 import {
   createDefaultQuestion,
   deleteResponse,
@@ -308,6 +309,7 @@ export function FormEditorPage() {
               <Box sx={{ display: { xs: 'none', lg: 'block' } }}>
                 <StorageBadge mode={mode} />
               </Box>
+              <UserSessionMenu />
               <Button
                 variant="outlined"
                 size="small"

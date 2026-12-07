@@ -1,5 +1,6 @@
 using FormBuilder.Api.Models;
 using FormBuilder.Api.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace FormBuilder.Api.Controllers;
@@ -21,6 +22,7 @@ public sealed class FormsController : ControllerBase
         return Ok(new { status = "ok", storage = "local-json" });
     }
 
+    [Authorize]
     [HttpGet("forms")]
     public async Task<ActionResult<List<FormWithStatsDto>>> GetForms(CancellationToken ct)
     {
@@ -36,6 +38,7 @@ public sealed class FormsController : ControllerBase
         return Ok(form);
     }
 
+    [Authorize]
     [HttpPost("forms")]
     public async Task<ActionResult<FormDocument>> CreateForm([FromBody] FormDocument form, CancellationToken ct)
     {
@@ -43,6 +46,7 @@ public sealed class FormsController : ControllerBase
         return CreatedAtAction(nameof(GetForm), new { id = created.Id }, created);
     }
 
+    [Authorize]
     [HttpPut("forms/{id}")]
     public async Task<ActionResult<FormDocument>> UpsertForm(string id, [FromBody] FormDocument form, CancellationToken ct)
     {
@@ -50,6 +54,7 @@ public sealed class FormsController : ControllerBase
         return Ok(saved);
     }
 
+    [Authorize]
     [HttpPost("forms/{id}/duplicate")]
     public async Task<ActionResult<FormDocument>> DuplicateForm(string id, CancellationToken ct)
     {
@@ -58,6 +63,7 @@ public sealed class FormsController : ControllerBase
         return CreatedAtAction(nameof(GetForm), new { id = copy.Id }, copy);
     }
 
+    [Authorize]
     [HttpDelete("forms/{id}")]
     public async Task<IActionResult> DeleteForm(string id, CancellationToken ct)
     {
@@ -66,6 +72,7 @@ public sealed class FormsController : ControllerBase
         return NoContent();
     }
 
+    [Authorize]
     [HttpGet("forms/{id}/responses")]
     public async Task<ActionResult<List<FormResponse>>> GetResponses(string id, CancellationToken ct)
     {
@@ -90,6 +97,7 @@ public sealed class FormsController : ControllerBase
         return Ok(response);
     }
 
+    [Authorize]
     [HttpDelete("forms/{id}/responses/{responseId}")]
     public async Task<IActionResult> DeleteResponse(string id, string responseId, CancellationToken ct)
     {

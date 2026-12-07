@@ -31,6 +31,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { StorageBadge } from '../components/StorageBadge';
+import { UserSessionMenu } from '../components/UserSessionMenu';
 import {
   createForm,
   deleteForm,
@@ -207,6 +208,7 @@ export function DashboardPage() {
 
             <Stack direction="row" spacing={1.5} alignItems="center">
               <StorageBadge mode={mode} />
+              <UserSessionMenu />
               <Button
                 variant="contained"
                 startIcon={<Plus size={16} />}
