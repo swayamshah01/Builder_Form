@@ -1,0 +1,188 @@
+{
+  "seeded": true,
+  "forms": [
+    {
+      "id": "sample-feedback",
+      "title": "Product Feedback Survey",
+      "description": "Help us improve your experience. Takes less than 2 minutes to complete.",
+      "acceptingResponses": true,
+      "confirmationMessage": "Thanks for sharing your feedback with us!",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "short_text",
+          "title": "What is your name?",
+          "description": "Optional \u2014 leave blank to submit anonymously.",
+          "required": false,
+          "options": [],
+          "scaleMin": null,
+          "scaleMax": null,
+          "scaleMinLabel": null,
+          "scaleMaxLabel": null,
+          "order": 0
+        },
+        {
+          "id": "q2",
+          "type": "multiple_choice",
+          "title": "How often do you use the app?",
+          "description": "",
+          "required": true,
+          "options": [
+            {
+              "id": "o1",
+              "label": "Daily"
+            },
+            {
+              "id": "o2",
+              "label": "Weekly"
+            },
+            {
+              "id": "o3",
+              "label": "Monthly"
+            },
+            {
+              "id": "o4",
+              "label": "First time"
+            }
+          ],
+          "scaleMin": null,
+          "scaleMax": null,
+          "scaleMinLabel": null,
+          "scaleMaxLabel": null,
+          "order": 1
+        },
+        {
+          "id": "q3",
+          "type": "linear_scale",
+          "title": "Overall satisfaction",
+          "description": "",
+          "required": true,
+          "options": [],
+          "scaleMin": 1,
+          "scaleMax": 5,
+          "scaleMinLabel": "Poor",
+          "scaleMaxLabel": "Excellent",
+          "order": 2
+        },
+        {
+          "id": "q4",
+          "type": "checkboxes",
+          "title": "Which features do you value most?",
+          "description": "",
+          "required": false,
+          "options": [
+            {
+              "id": "c1",
+              "label": "Quick editing"
+            },
+            {
+              "id": "c2",
+              "label": "Clean preview mode"
+            },
+            {
+              "id": "c3",
+              "label": "Instant response summary"
+            }
+          ],
+          "scaleMin": null,
+          "scaleMax": null,
+          "scaleMinLabel": null,
+          "scaleMaxLabel": null,
+          "order": 3
+        },
+        {
+          "id": "q5",
+          "type": "long_text",
+          "title": "Any suggestions for our next release?",
+          "description": "",
+          "required": false,
+          "options": [],
+          "scaleMin": null,
+          "scaleMax": null,
+          "scaleMinLabel": null,
+          "scaleMaxLabel": null,
+          "order": 4
+        }
+      ],
+      "createdAt": "2026-12-05T05:31:37.0723121+00:00",
+      "updatedAt": "2026-12-07T05:31:56.1344939+00:00"
+    },
+    {
+      "id": "form_hwiacnda",
+      "title": "Event Registration",
+      "description": "Reserve your seat and let us know your session preferences.",
+      "acceptingResponses": true,
+      "confirmationMessage": "You are registered! See you at the event.",
+      "questions": [
+        {
+          "id": "q_nmdqevbo",
+          "type": "short_text",
+          "title": "Full Name",
+          "description": null,
+          "required": true,
+          "options": [],
+          "scaleMin": null,
+          "scaleMax": null,
+          "scaleMinLabel": null,
+          "scaleMaxLabel": null,
+          "order": 0
+        },
+        {
+          "id": "q_xaag0k9o",
+          "type": "short_text",
+          "title": "Email Address",
+          "description": null,
+          "required": true,
+          "options": [],
+          "scaleMin": null,
+          "scaleMax": null,
+          "scaleMinLabel": null,
+          "scaleMaxLabel": null,
+          "order": 1
+        },
+        {
+          "id": "q_8a18ql56",
+          "type": "dropdown",
+          "title": "Which track are you attending?",
+          "description": null,
+          "required": true,
+          "options": [
+            {
+              "id": "opt_msaixe3s",
+              "label": "Frontend \u0026 Design"
+            },
+            {
+              "id": "opt_x6lkj99k",
+              "label": "Backend \u0026 APIs"
+            },
+            {
+              "id": "opt_pudf04z2",
+              "label": "AI \u0026 Tooling"
+            }
+          ],
+          "scaleMin": null,
+          "scaleMax": null,
+          "scaleMinLabel": null,
+          "scaleMaxLabel": null,
+          "order": 2
+        },
+        {
+          "id": "q_ghe8deso",
+          "type": "date",
+          "title": "Preferred attendance date",
+          "description": null,
+          "required": false,
+          "options": [],
+          "scaleMin": null,
+          "scaleMax": null,
+          "scaleMinLabel": null,
+          "scaleMaxLabel": null,
+          "order": 3
+        }
+      ],
+      "createdAt": "2026-12-07T05:32:16.011+00:00",
+      "updatedAt": "2026-12-07T05:32:16.018704+00:00"
+    }
+  ],
+  "responses": []
+}

@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/components/questioneditorcard.tsx","./src/components/responsespanel.tsx","./src/components/storagebadge.tsx","./src/pages/dashboardpage.tsx","./src/pages/formeditorpage.tsx","./src/pages/formpreviewpage.tsx","./src/services/formstorage.ts","./src/theme/theme.ts","./src/types/form.ts"],"version":"5.8.3"}
